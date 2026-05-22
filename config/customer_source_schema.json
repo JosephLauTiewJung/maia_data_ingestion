@@ -1,0 +1,223 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "description": "Source customer code. Map from `ID`, for example C8071. Generate internal_id separately as company_code + ':' + customer_id.",
+      "source_aliases": ["ID", "Customer ID", "Customer Code"],
+      "title": "Customer ID",
+      "type": "string",
+      "minLength": 1
+    },
+    "customer_name": {
+      "description": "Customer's company display name from the source system.",
+      "source_aliases": ["Name", "Customer Name", "Company Name"],
+      "title": "Customer Name",
+      "type": "string",
+      "minLength": 1
+    },
+    "first_name": {
+      "description": "Customer display first name from the source system.",
+      "source_aliases": ["first_name", "First_name"],
+      "title": "Customer Name",
+      "type": "string",
+      "minLength": 1
+    },
+    "last_name": {
+      "description": "Customer display last name from the source system.",
+      "source_aliases": ["Last_name", "last_name"],
+      "title": "Customer Name",
+      "type": "string",
+      "minLength": 1
+    },
+    "registered_name": {
+      "description": "Official registered legal name for e-invoice. Map from `(EInv)Registered Name`.",
+      "source_aliases": ["(EInv)Registered Name", "Registered Name"],
+      "title": "Registered Name",
+      "type": ["string", "null"]
+    },
+    "tin_no": {
+      "description": "Tax identification number. Map from `(EInv)TIN No`.",
+      "source_aliases": ["(EInv)TIN No", "TIN", "TIN No"],
+      "title": "TIN Number",
+      "type": ["string", "null"]
+    },
+    "identification_type": {
+      "description": "Identification type, such as BRN. Map from `(EInv)Identification Type`.",
+      "source_aliases": ["(EInv)Identification Type", "Identification Type"],
+      "title": "Identification Type",
+      "type": ["string", "null"]
+    },
+    "identification_code": {
+      "description": "Business registration or identification number. Map from `(EInv)Identification Code` and preserve as a string.",
+      "source_aliases": ["(EInv)Identification Code", "Identification Code", "BRN", "ROC Number"],
+      "title": "Identification Code",
+      "type": ["string", "null"]
+    },
+    "msic_code": {
+      "description": "MSIC classification code and label. Map from `(EInv)MSIC Code`; the code before ':' can be extracted later if needed.",
+      "source_aliases": ["(EInv)MSIC Code", "MSIC Code"],
+      "title": "MSIC Code",
+      "type": ["string", "null"]
+    },
+    "msic_description": {
+      "description": "MSIC industry description. Map from `(EInv)MSIC Description`.",
+      "source_aliases": ["(EInv)MSIC Description", "MSIC Description", "Industry"],
+      "title": "MSIC Description",
+      "type": ["string", "null"]
+    },
+    "address_line1": {
+      "description": "Primary street address. You can map from `(EInv)Address Line1`.",
+      "source_aliases": ["(EInv)Address Line1", "Address Line 1", "Address Line1"],
+      "title": "Address Line 1",
+      "type": "string",
+      "minLength": 1
+    },
+    "address_line2": {
+      "description": "Secondary street address. You can map from `(EInv)Address Line2`.",
+      "source_aliases": ["(EInv)Address Line2", "Address Line 2", "Address Line2"],
+      "title": "Address Line 2",
+      "type": ["string", "null"]
+    },
+    "address_line3": {
+      "description": "Secondary street address. You can map from `(EInv)Address Line3`.",
+      "source_aliases": ["(EInv)Address Line3", "Address Line 3", "Address Line3"],
+      "title": "Address Line 3",
+      "type": ["string", "null"]
+    },
+    "city": {
+      "description": "City or town. Map from `(EInv)City Name`.",
+      "source_aliases": ["(EInv)City Name", "City", "City Name"],
+      "title": "City",
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "description": "State code and label. Map from `(EInv)State Code`.",
+      "source_aliases": ["(EInv)State Code", "State Code", "State"],
+      "title": "State Code",
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "description": "Country code and label. Map from `(EInv)Country Code`.",
+      "source_aliases": ["(EInv)Country Code", "Country Code", "Country"],
+      "title": "Country Code",
+      "type": "string",
+      "minLength": 1
+    },
+    "pincode": {
+      "description": "Postal code. Map from `(EInv)Postal Zone` and preserve leading zeroes when present.",
+      "source_aliases": ["(EInv)Postal Zone", "Postal Zone", "Postal Code", "Postcode"],
+      "title": "Postal Zone",
+      "type": "string",
+      "minLength": 1
+    },
+    "email": {
+      "description": "Primary e-invoice or customer email. Map from `(EInv)Email`.",
+      "source_aliases": ["(EInv)Email", "Email"],
+      "title": "Email",
+      "type": "string",
+      "format": "email",
+      "minLength": 1
+    },
+    "contact_phone": {
+      "description": "Additional customer contact phone. Map from source `Phone`.",
+      "source_aliases": ["Phone", "Contact Phone"],
+      "title": "Contact Phone",
+      "type": ["string", "null"]
+    },
+    "billing_address": {
+      "description": "Combined billing address text. Map from `Billing Address`; use only as reference or fallback because structured address fields are preferred.",
+      "source_aliases": ["Billing Address"],
+      "title": "Billing Address",
+      "type": ["string", "null"]
+    },
+    "shipping_address": {
+      "description": "Combined shipping address text. Map from `Shipping Address`; use only as reference or fallback because structured address fields are preferred.",
+      "source_aliases": ["Shipping Address"],
+      "title": "Shipping Address",
+      "type": ["string", "null"]
+    },
+    "delivery": {
+      "description": "Delivery area or route from the source system. Map from `Delivery`.",
+      "source_aliases": ["Delivery"],
+      "title": "Delivery",
+      "type": ["string", "null"]
+    },
+    "partner": {
+      "description": "Named contact or partner from the source system. Map from `Partner`.",
+      "source_aliases": ["Partner"],
+      "title": "Partner",
+      "type": ["string", "null"]
+    },
+    "price_level": {
+      "description": "Customer price level. Map from `Price Level`.",
+      "source_aliases": ["Price Level", "Customer Group"],
+      "title": "Price Level",
+      "type": "string",
+      "minLength": 1
+    },
+    "sales_rep": {
+      "description": "Sales representative code or name. Map from `Sales Rep`.",
+      "source_aliases": ["Sales Rep", "Account Manager"],
+      "title": "Sales Rep",
+      "type": ["string", "null"]
+    },
+    "credit_term": {
+      "description": "Default payment or credit term. Map from `Terms`.",
+      "source_aliases": ["Terms", "Credit Term", "Payment Term"],
+      "title": "Credit Term",
+      "type": ["string", "null"]
+    },
+    "balance": {
+      "description": "Current outstanding balance. Map from `Balance` and convert to a numeric value later if required.",
+      "source_aliases": ["Balance", "Outstanding Balance"],
+      "title": "Balance",
+      "type": ["string", "number", "null"]
+    },
+    "credit_limit": {
+      "description": "Customer credit limit. Map from `Credit Limit`; remove commas before numeric conversion if required.",
+      "source_aliases": ["Credit Limit"],
+      "title": "Credit Limit",
+      "type": ["string", "number", "null"]
+    },
+    "customer_group": {
+      "description": "ERPNext Customer Group. Must match an existing Customer Group in the backend.",
+      "source_aliases": ["Customer Group", "Group", "Price Level", "Customer Type"],
+      "title": "Customer Group",
+      "type": "string",
+      "minLength": 1,
+      "default": "Commercial",
+      "enum": [
+        "Autocount",
+        "Bakery",
+        "Cash Customer",
+        "Cash Sales",
+        "Caterer",
+        "Commercial",
+        "Company Sales",
+        "Corporate",
+        "Distributor"
+      ]
+    }
+  },
+  "required": [
+    "customer_id",
+    "customer_name",
+    "registered_name",
+    "tin_no",
+    "identification_type",
+    "identification_code",
+    "address_line1",
+    "city",
+    "state_code",
+    "country_code",
+    "postal_zone",
+    "email",
+    "phone",
+    "price_level",
+    "customer_group"
+  ],
+  "title": "Name Lee Chong Customer Source Schema",
+  "type": "object"
+}

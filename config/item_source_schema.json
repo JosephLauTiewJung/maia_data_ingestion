@@ -1,0 +1,1009 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "company": {
+      "description": "Company code or company identifier that owns this item.",
+      "title": "Company",
+      "type": "string",
+      "minLength": 1
+    },
+    "item_code": {
+      "description": "Unique item code from the source system.",
+      "title": "Item Code",
+      "type": "string",
+      "minLength": 1
+    },
+    "item_name": {
+      "description": "Display name for the item.",
+      "title": "Item Name",
+      "type": "string",
+      "minLength": 1
+    },
+    "item_group": {
+      "description": "Item group or category used to classify the item.",
+      "title": "Item Group",
+      "type": "string",
+      "minLength": 1
+    },
+    "opening_stock_qty": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Starting stock quantity available during initial migration.",
+      "title": "Opening Stock Qty"
+    },
+    "valuation_rate": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit valuation rate used to value opening inventory.",
+      "title": "Valuation Rate"
+    },
+    "safety_stock_qty": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Minimum stock quantity to keep available as a buffer.",
+      "title": "Safety Stock Qty"
+    },
+    "stock_uom": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Default unit of measure used for stock tracking.",
+      "title": "Stock Uom"
+    },
+    "warehouse": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Default warehouse or storage location for the item.",
+      "title": "Warehouse"
+    },
+    "weight_per_unit": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Weight of one stock unit of the item.",
+      "title": "Weight Per Unit"
+    },
+    "weight_uom": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the item weight.",
+      "title": "Weight Uom"
+    },
+    "warranty_period_days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Warranty duration for the item in days.",
+      "title": "Warranty Period Days"
+    },
+    "country_of_origin": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Country where the item was manufactured or sourced.",
+      "title": "Country Of Origin"
+    },
+    "brand": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Brand name associated with the item.",
+      "title": "Brand"
+    },
+    "description": {
+      "default": null,
+      "description": "item description or notes.",
+      "title": "Description"
+    },
+    "is_bundle": {
+      "default": 0,
+      "description": "Flag indicating whether the item is a bundle of multiple items.",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Is Bundle",
+      "type": "integer"
+    },
+    "has_expiry_date": {
+      "default": 0,
+      "description": "Flag indicating whether the item tracks expiry dates.",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Has Expiry Date",
+      "type": "integer"
+    },
+    "expiry_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Specific expiry date for the item when applicable.",
+      "title": "Expiry Date"
+    },
+    "shelf_life_in_days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Number of days the item remains usable before expiry.",
+      "title": "Shelf Life In Days"
+    },
+    "is_sales_item": {
+      "default": 0,
+      "description": "Flag indicating whether the item can be sold.",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Is Sales Item",
+      "type": "integer"
+    },
+    "min_selling_quantity": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Minimum quantity allowed in a sales transaction.",
+      "title": "Min Selling Quantity"
+    },
+    "sales_lead_time_days": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Expected lead time in days before the item can be delivered to customers.",
+      "title": "Sales Lead Time Days"
+    },
+    "standard_selling_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Default selling price for the item.",
+      "title": "Standard Selling Price"
+    },
+    "uom_standard_selling_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the standard selling price.",
+      "title": "Uom Standard Selling Price"
+    },
+    "currency_standard_selling_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the standard selling price.",
+      "title": "Currency Standard Selling Price"
+    },
+    "maximum_selling_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Highest allowed selling price for the item.",
+      "title": "Maximum Selling Price"
+    },
+    "uom_maximum_selling_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the maximum selling price.",
+      "title": "Uom Maximum Selling Price"
+    },
+    "currency_maximum_selling_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the maximum selling price.",
+      "title": "Currency Maximum Selling Price"
+    },
+    "minimum_selling_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Lowest allowed selling price for the item.",
+      "title": "Minimum Selling Price"
+    },
+    "uom_minimum_selling_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the minimum selling price.",
+      "title": "Uom Minimum Selling Price"
+    },
+    "currency_minimum_selling_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the minimum selling price.",
+      "title": "Currency Minimum Selling Price"
+    },
+    "is_purchase_item": {
+      "default": 0,
+      "description": "Flag indicating whether the item can be purchased.",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Is Purchase Item",
+      "type": "integer"
+    },
+    "min_purchase_quantity": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Minimum quantity allowed in a purchase transaction.",
+      "title": "Min Purchase Quantity"
+    },
+    "standard_purchase_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Default purchase price for the item.",
+      "title": "Standard Purchase Price"
+    },
+    "uom_standard_purchase_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the standard purchase price.",
+      "title": "Uom Standard Purchase Price"
+    },
+    "currency_standard_purchase_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the standard purchase price.",
+      "title": "Currency Standard Purchase Price"
+    },
+    "maximum_purchase_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Highest expected purchase price for the item.",
+      "title": "Maximum Purchase Price"
+    },
+    "uom_maximum_purchase_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the maximum purchase price.",
+      "title": "Uom Maximum Purchase Price"
+    },
+    "currency_maximum_purchase_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the maximum purchase price.",
+      "title": "Currency Maximum Purchase Price"
+    },
+    "minimum_purchase_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Lowest expected purchase price for the item.",
+      "title": "Minimum Purchase Price"
+    },
+    "uom_minimum_purchase_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the minimum purchase price.",
+      "title": "Uom Minimum Purchase Price"
+    },
+    "currency_minimum_purchase_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the minimum purchase price.",
+      "title": "Currency Minimum Purchase Price"
+    },
+    "cost_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Internal cost price for the item.",
+      "title": "Cost Price"
+    },
+    "uom_cost_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the cost price.",
+      "title": "Uom Cost Price"
+    },
+    "currency_cost_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the cost price.",
+      "title": "Currency Cost Price"
+    },
+    "msrp_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Manufacturer suggested retail price for the item.",
+      "title": "Msrp Price"
+    },
+    "uom_msrp_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the MSRP price.",
+      "title": "Uom Msrp Price"
+    },
+    "currency_msrp_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the MSRP price.",
+      "title": "Currency Msrp Price"
+    },
+    "retail_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Retail selling price for the item.",
+      "title": "Retail Price"
+    },
+    "uom_retail_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the retail price.",
+      "title": "Uom Retail Price"
+    },
+    "currency_retail_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the retail price.",
+      "title": "Currency Retail Price"
+    },
+    "bulk_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Discounted price for bulk purchases or sales.",
+      "title": "Bulk Price"
+    },
+    "uom_bulk_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the bulk price.",
+      "title": "Uom Bulk Price"
+    },
+    "currency_bulk_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the bulk price.",
+      "title": "Currency Bulk Price"
+    },
+    "wholesale_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Wholesale price for the item.",
+      "title": "Wholesale Price"
+    },
+    "uom_wholesale_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the wholesale price.",
+      "title": "Uom Wholesale Price"
+    },
+    "currency_wholesale_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the wholesale price.",
+      "title": "Currency Wholesale Price"
+    },
+    "customer_price": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Customer-specific price for the item when applicable.",
+      "title": "Customer Price"
+    },
+    "uom_customer_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Unit of measure for the customer-specific price.",
+      "title": "Uom Customer Price"
+    },
+    "currency_customer_price": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Currency code for the customer-specific price.",
+      "title": "Currency Customer Price"
+    },
+    "facet_value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Facet or attribute value used for item taxonomy or filtering.",
+      "title": "Facet Value"
+    },
+    "has_batch_no": {
+      "default": 0,
+      "description": "Flag indicating whether the item requires batch number tracking.",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Has Batch No",
+      "type": "integer"
+    },
+    "batch_number_series": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Naming series used to generate batch numbers.",
+      "title": "Batch Number Series"
+    },
+    "has_serial_no": {
+      "default": 0,
+      "description": "Flag indicating whether the item requires serial number tracking.",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Has Serial No",
+      "type": "integer"
+    },
+    "serial_no_series": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Naming series used to generate serial numbers.",
+      "title": "Serial No Series"
+    },
+    "tax_default_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Default tax rule or tax template identifier for the item.",
+      "title": "Tax Default Id"
+    }
+  },
+  "required": [
+    "company",
+    "item_code",
+    "item_name",
+    "item_group"
+  ],
+  "title": "StandardizedItem",
+  "type": "object",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "is_bundle": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stock_uom",
+          "valuation_rate"
+        ],
+        "properties": {
+          "stock_uom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valuation_rate": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "is_bundle": {
+            "const": 1
+          }
+        },
+        "required": [
+          "is_bundle"
+        ]
+      },
+      "then": {
+        "required": [
+          "company",
+          "item_code",
+          "item_name",
+          "item_group"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "has_expiry_date": {
+            "const": 1
+          }
+        },
+        "required": [
+          "has_expiry_date"
+        ]
+      },
+      "then": {
+        "required": [
+          "shelf_life_in_days"
+        ],
+        "properties": {
+          "shelf_life_in_days": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "has_batch_no": {
+            "const": 1
+          }
+        },
+        "required": [
+          "has_batch_no"
+        ]
+      },
+      "then": {
+        "required": [
+          "batch_number_series"
+        ],
+        "properties": {
+          "batch_number_series": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "has_serial_no": {
+            "const": 1
+          }
+        },
+        "required": [
+          "has_serial_no"
+        ]
+      },
+      "then": {
+        "required": [
+          "serial_no_series"
+        ],
+        "properties": {
+          "serial_no_series": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "is_sales_item": {
+            "const": 1
+          }
+        },
+        "required": [
+          "is_sales_item"
+        ]
+      },
+      "then": {
+        "required": [
+          "standard_selling_price",
+          "min_selling_quantity",
+          "currency_standard_selling_price"
+        ],
+        "properties": {
+          "standard_selling_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_selling_quantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency_standard_selling_price": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "is_purchase_item": {
+            "const": 1
+          }
+        },
+        "required": [
+          "is_purchase_item"
+        ]
+      },
+      "then": {
+        "required": [
+          "standard_purchase_price",
+          "min_purchase_quantity",
+          "currency_standard_purchase_price"
+        ],
+        "properties": {
+          "standard_purchase_price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_purchase_quantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency_standard_purchase_price": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

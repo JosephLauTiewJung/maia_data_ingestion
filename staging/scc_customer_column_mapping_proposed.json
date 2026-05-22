@@ -1,0 +1,200 @@
+[
+  {
+    "source_column": "Company",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Not represented in the standardized customer schema."
+  },
+  {
+    "source_column": "Cust. ID",
+    "target_column": "customer_id",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'Customer ID' for the customer code."
+  },
+  {
+    "source_column": "Customer",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Internal numeric identifier not used in standardized schema."
+  },
+  {
+    "source_column": "Name",
+    "target_column": "customer_name",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'Name' for the customer display name."
+  },
+  {
+    "source_column": "Address",
+    "target_column": "address_line_1",
+    "confidence": 0.95,
+    "reason": "Primary address line from the source system."
+  },
+  {
+    "source_column": "Address2",
+    "target_column": "address_line_2",
+    "confidence": 0.95,
+    "reason": "Secondary address line from the source system."
+  },
+  {
+    "source_column": "Address3",
+    "target_column": "address_line_3",
+    "confidence": 0.95,
+    "reason": "Third address line from the source system."
+  },
+  {
+    "source_column": "City",
+    "target_column": "city",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'City' for city or town."
+  },
+  {
+    "source_column": "State/Prov",
+    "target_column": "state_code",
+    "confidence": 0.95,
+    "reason": "Matches source alias 'State' for the province or state."
+  },
+  {
+    "source_column": "Postal Code",
+    "target_column": "postal_zone",
+    "confidence": 0.95,
+    "reason": "Matches source alias 'Postal Code' for the postal zone."
+  },
+  {
+    "source_column": "Country",
+    "target_column": "country_code",
+    "confidence": 0.95,
+    "reason": "Matches source alias 'Country' for the country code or name."
+  },
+  {
+    "source_column": "Sales Rep",
+    "target_column": "sales_rep",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'Sales Rep' for sales representative."
+  },
+  {
+    "source_column": "Territory",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Standard schema does not have a field for Sales Territory."
+  },
+  {
+    "source_column": "Ship To",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Standard schema uses shipping_address; 'Ship To' in this dataset is typically a name or code and is empty."
+  },
+  {
+    "source_column": "Terms",
+    "target_column": "credit_term",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'Terms' for payment/credit terms."
+  },
+  {
+    "source_column": "Credit Hold",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Standard schema does not have a credit hold status field."
+  },
+  {
+    "source_column": "Group",
+    "target_column": "price_level",
+    "confidence": 0.85,
+    "reason": "In this context, customer 'Group' refers to the customer pricing level or grouping."
+  },
+  {
+    "source_column": "Fax",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Standard schema does not include a dedicated field for fax number."
+  },
+  {
+    "source_column": "Phone",
+    "target_column": "contact_phone",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'Phone' for the additional contact phone number."
+  },
+  {
+    "source_column": "Currency Code",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Standard schema does not include a currency code field."
+  },
+  {
+    "source_column": "Name.1",
+    "target_column": "registered_name",
+    "confidence": 0.8,
+    "reason": "Second name field usually corresponds to the official legal registered name in ERP datasets."
+  },
+  {
+    "source_column": "Address.1",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Duplicate address line already mapped from primary Address column."
+  },
+  {
+    "source_column": "BTAddress2",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Billing address line 2; redundant as primary address fields are preferred."
+  },
+  {
+    "source_column": "BTAddress3",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Billing address line 3; redundant as primary address fields are preferred."
+  },
+  {
+    "source_column": "City.1",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Duplicate city field already mapped from City."
+  },
+  {
+    "source_column": "State/Prov.1",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Duplicate state field already mapped from State/Prov."
+  },
+  {
+    "source_column": "Postal Code.1",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Duplicate postal code field already mapped from Postal Code."
+  },
+  {
+    "source_column": "Country Number",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Internal country code/number not used in schema."
+  },
+  {
+    "source_column": "Country.1",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Duplicate country field already mapped from Country."
+  },
+  {
+    "source_column": "Phone.1",
+    "target_column": "phone",
+    "confidence": 0.8,
+    "reason": "Mapped to the primary e-invoice phone number field."
+  },
+  {
+    "source_column": "Fax.1",
+    "target_column": null,
+    "confidence": 0,
+    "reason": "Standard schema does not include a dedicated field for fax number."
+  },
+  {
+    "source_column": "Email Address",
+    "target_column": "email",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'Email' for primary contact email."
+  },
+  {
+    "source_column": "Credit Limit",
+    "target_column": "credit_limit",
+    "confidence": 1.0,
+    "reason": "Matches source alias 'Credit Limit' for customer credit limit."
+  }
+]
