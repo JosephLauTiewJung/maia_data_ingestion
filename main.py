@@ -13,7 +13,7 @@ if ingestion_type == 1:
     file_path = str(Path().resolve() / "raw" / file_name)
     pm.execute_notebook(
         "notebook/customer_data_preparation.ipynb", 
-        "notebook/customer_data_preparation.ipynb",
+        "notebook/customer_data_preparation_executed.ipynb",
         parameters={"file_name": file_name, "file_path": file_path}
     )
 
@@ -23,7 +23,7 @@ elif ingestion_type == 2:
     file_path = str(Path().resolve() / "raw" / file_name)
     pm.execute_notebook(
         "notebook/item_data_preparation.ipynb", 
-        "notebook/item_data_preparation.ipynb",
+        "notebook/item_data_preparation_executed.ipynb",
         parameters={"file_name": file_name, "file_path": file_path}
     )
 

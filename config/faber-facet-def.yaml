@@ -26,7 +26,7 @@ products:
         is_required: 0
         data_type: "Text"
         doctypes: []
-      seried_name:
+      series_name:
         facet_idx: 1
         section: "Product Specification"
         item_facet: "Series Name"
