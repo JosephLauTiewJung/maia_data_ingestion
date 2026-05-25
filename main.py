@@ -1,6 +1,16 @@
-import pandas as pd
+import os
 from pathlib import Path 
-import papermill as pm 
+import papermill as pm
+
+# helper functions
+def execute_notebook(notebook, file_name): 
+    file_path = str(Path().resolve() / "raw" / file_name)
+    output_notebook = str(Path(notebook).with_name(f"{Path(notebook).stem}_executed.ipynb"))
+    os.environ["FILE_NAME"] = file_name
+    os.environ["FILE_PATH"] = file_path
+    pm.execute_notebook(notebook, output_notebook)
+
+
 # ingestion_type
 ingestion_type = int(input("""Enter a number: 
 1. customer
@@ -10,22 +20,12 @@ ingestion_type = int(input("""Enter a number:
 if ingestion_type == 1: 
     # customer data_preparetion
     file_name = input("Enter the customer file name in the 'raw/' folder (e.g., Customer1.xlsx): ").strip()
-    file_path = str(Path().resolve() / "raw" / file_name)
-    pm.execute_notebook(
-        "notebook/customer_data_preparation.ipynb", 
-        "notebook/customer_data_preparation_executed.ipynb",
-        parameters={"file_name": file_name, "file_path": file_path}
-    )
+    execute_notebook("notebook/customer_data_preparation.ipynb", file_name=file_name)
 
 elif ingestion_type == 2: 
     # item data preparation 
     file_name = input("Enter the item file name in the 'raw/' folder (e.g., items_v2_missed.csv): ").strip()
-    file_path = str(Path().resolve() / "raw" / file_name)
-    pm.execute_notebook(
-        "notebook/item_data_preparation.ipynb", 
-        "notebook/item_data_preparation_executed.ipynb",
-        parameters={"file_name": file_name, "file_path": file_path}
-    )
+    execute_notebook(notebook="notebook/item_data_preparation.ipynb", file_name=file_name)
 
 # status + error detail
 # detail staged csv file?? / (original data with annotation)
