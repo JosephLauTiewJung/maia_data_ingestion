@@ -3,7 +3,7 @@ from pathlib import Path
 import papermill as pm
 
 # helper functions
-def execute_notebook(notebook, file_name, company=None): 
+def execute_notebook(notebook, file_name, company=""): 
     file_path = str(Path().resolve() / "raw" / file_name)
     output_notebook = str(Path(notebook).with_name(f"{Path(notebook).stem}_executed.ipynb"))
     os.environ["FILE_NAME"] = file_name
