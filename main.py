@@ -58,8 +58,6 @@ def main():
         company = input("Enter the company name: ").strip()
         execute_notebook(notebook="notebook/item_data_preparation.ipynb", file_name=file_name, company=company)
 
-    # status + error detail
-    # detail staged csv file?? / (original data with annotation)
 
 if __name__ == "__main__": 
     main()

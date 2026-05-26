@@ -1,44 +1,8 @@
 timestamp,erpnext_id,status,message,document
-2026-05-26T05:59:27.432317+00:00,31401050   ,success,Item '31401050   ' created successfully,Item
-2026-05-26T05:59:27.432469+00:00,31401055   ,success,Item '31401055   ' created successfully,Item
-2026-05-26T05:59:27.432493+00:00,31401060   ,success,Item '31401060   ' created successfully,Item
-2026-05-26T05:59:27.432503+00:00,31401065   ,success,Item '31401065   ' created successfully,Item
-2026-05-26T05:59:27.432509+00:00,31401070   ,success,Item '31401070   ' created successfully,Item
-2026-05-26T05:59:27.432516+00:00,31401075   ,success,Item '31401075   ' created successfully,Item
-2026-05-26T05:59:27.432521+00:00,31401080   ,success,Item '31401080   ' created successfully,Item
-2026-05-26T05:59:27.432526+00:00,31401085   ,success,Item '31401085   ' created successfully,Item
-2026-05-26T05:59:27.432532+00:00,31401090   ,success,Item '31401090   ' created successfully,Item
-2026-05-26T05:59:27.432537+00:00,31401091   ,success,Item '31401091   ' created successfully,Item
-2026-05-26T05:59:27.432542+00:00,31401092   ,success,Item '31401092   ' created successfully,Item
-2026-05-26T05:59:27.432559+00:00,31401093   ,success,Item '31401093   ' created successfully,Item
-2026-05-26T05:59:27.432564+00:00,31401094   ,success,Item '31401094   ' created successfully,Item
-2026-05-26T05:59:27.432569+00:00,31401095   ,success,Item '31401095   ' created successfully,Item
-2026-05-26T05:59:27.432574+00:00,31401096   ,success,Item '31401096   ' created successfully,Item
-2026-05-26T05:59:27.432579+00:00,31402000   ,success,Item '31402000   ' created successfully,Item
-2026-05-26T05:59:27.432584+00:00,31404050   ,success,Item '31404050   ' created successfully,Item
-2026-05-26T05:59:27.432589+00:00,31404055   ,success,Item '31404055   ' created successfully,Item
-2026-05-26T05:59:27.432594+00:00,31404060   ,success,Item '31404060   ' created successfully,Item
-2026-05-26T05:59:27.432599+00:00,31404065   ,success,Item '31404065   ' created successfully,Item
-2026-05-26T05:59:27.432604+00:00,31404070   ,success,Item '31404070   ' created successfully,Item
-2026-05-26T05:59:27.432609+00:00,31404075   ,success,Item '31404075   ' created successfully,Item
-2026-05-26T05:59:27.432616+00:00,31404080   ,success,Item '31404080   ' created successfully,Item
-2026-05-26T05:59:27.432621+00:00,31404085   ,success,Item '31404085   ' created successfully,Item
-2026-05-26T05:59:27.432625+00:00,31404090   ,success,Item '31404090   ' created successfully,Item
-2026-05-26T05:59:27.432633+00:00,31404091   ,success,Item '31404091   ' created successfully,Item
-2026-05-26T05:59:27.432638+00:00,31404092   ,success,Item '31404092   ' created successfully,Item
-2026-05-26T05:59:27.432643+00:00,31404093   ,success,Item '31404093   ' created successfully,Item
-2026-05-26T05:59:27.432649+00:00,31404094   ,success,Item '31404094   ' created successfully,Item
-2026-05-26T05:59:27.432655+00:00,31404095   ,success,Item '31404095   ' created successfully,Item
-2026-05-26T05:59:27.432661+00:00,31404096   ,success,Item '31404096   ' created successfully,Item
-2026-05-26T05:59:27.432666+00:00,31406000   ,success,Item '31406000   ' created successfully,Item
-2026-05-26T05:59:27.432672+00:00,31421025   ,success,Item '31421025   ' created successfully,Item
-2026-05-26T05:59:27.432678+00:00,31421030   ,success,Item '31421030   ' created successfully,Item
-2026-05-26T05:59:27.432683+00:00,31421035   ,success,Item '31421035   ' created successfully,Item
-2026-05-26T05:59:27.432687+00:00,31421040   ,success,Item '31421040   ' created successfully,Item
-2026-05-26T05:59:27.432692+00:00,31421045   ,success,Item '31421045   ' created successfully,Item
-2026-05-26T05:59:27.432697+00:00,31421050   ,success,Item '31421050   ' created successfully,Item
-2026-05-26T05:59:27.432702+00:00,31421055   ,success,Item '31421055   ' created successfully,Item
-2026-05-26T05:59:27.432709+00:00,31421060   ,success,Item '31421060   ' created successfully,Item
-2026-05-26T05:59:27.432714+00:00,31421065   ,success,Item '31421065   ' created successfully,Item
-2026-05-26T05:59:27.432720+00:00,31421070   ,success,Item '31421070   ' created successfully,Item
-2026-05-26T05:59:27.432726+00:00,__job__,failed,Unhandled error during bulk item import: Item 31401050    not found.,Item
+2026-05-26T07:53:23.603912+00:00,row_0,failed,"row 0 failed to add: 2 validation errors for CreateNewCustomerSchema
+addresses.0.address_line1
+  Field required [type=missing, input_value={'city': 'CHERAS', 'count...'is_primary_address': 1}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/missing
+addresses.0.phone
+  Value error, Could not parse phone number: (0) Missing or invalid default region. [type=value_error, input_value='03-90769028', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error",Customer
