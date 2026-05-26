@@ -143,6 +143,16 @@ def write_report(log_details):
     report_file_path = Path().resolve() / 'report' / "report.csv"
     report_file_path.parent.mkdir(parents=True, exist_ok=True)
 
+    if isinstance(log_details, str):
+        log_details = log_details.strip()
+        if log_details.startswith(("http://", "https://")):
+            response = requests.get(log_details, timeout=120)
+            response.raise_for_status()
+            with open(report_file_path, "wb") as f:
+                f.write(response.content)
+            print(f"Downloaded final report to {report_file_path}")
+            return
+
     if not log_details:
         rows = [{"message": "No log details returned from API"}]
     elif isinstance(log_details, list):
