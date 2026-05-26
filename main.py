@@ -29,8 +29,15 @@ def choose_raw_file():
                 file_name = files[choice - 1].name
                 print(f'{file_name} is chose!')
                 return file_name
-        except ValueError as e: 
+        except ValueError: 
             print('Please enter number only')
+
+def display_final_message(): 
+    print("Done!!")
+    print("Report saved to report/report.csv")
+    print("Please review facet mapping at /staging/mapped_item_facets.csv")
+    print("Please review erros at staging/review.csv")
+    print("Modified dataset is saved to /output")
 
 
 def main(): 
