@@ -1,10 +1,12 @@
 from pathlib import Path
+import csv
+import json
 import time
 import requests
 import os
 from dotenv import load_dotenv
 
-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+load_dotenv()
 
 
 def get_required_env(name):
@@ -27,7 +29,7 @@ REQUEST_HEADERS = {"Host": SITE_HOST}
 CUSTOMER_CSV_FILE_PATH = Path().resolve() / "output" / "customer_output.csv"
 ITEM_CSV_FILE_PATH = Path().resolve() / "output" / "item_output.csv"
 
-COMPANY_NAME = "Devil May Cry"  #TODO: change this
+COMPANY_NAME = os.environ['COMPANY']
 
 
 GENERATE_PRESIGNED_URL_API = (
@@ -136,8 +138,40 @@ def request_json(method, url, payload=None, access_token=None):
     response.raise_for_status()
     return data
 
+def write_report(log_details): 
+    """write the final report to report.csv"""
+    report_file_path = Path().resolve() / 'report' / "report.csv"
+    report_file_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if not log_details:
+        rows = [{"message": "No log details returned from API"}]
+    elif isinstance(log_details, list):
+        rows = log_details
+    elif isinstance(log_details, dict):
+        rows = [log_details]
+    else:
+        rows = [{"log_details": str(log_details)}]
+
+    normalized_rows = []
+    for row in rows:
+        if isinstance(row, dict):
+            normalized_rows.append({
+                key: json.dumps(value) if isinstance(value, (dict, list)) else value
+                for key, value in row.items()
+            })
+        else:
+            normalized_rows.append({"log_details": str(row)})
+
+    fieldnames = sorted({key for row in normalized_rows for key in row.keys()})
+    with open(report_file_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(normalized_rows)
+
+    print(f"Final report written to {report_file_path}")
+
 def watch_job_status(job_id, access_token, interval_seconds=5): 
-    termination_flag = {"failed", "success", "completed"}
+    termination_flag = ["failed", "success", "completed", "partial success"]
     counter = 0
     while True: 
         print(f"watching job status-{counter}")
@@ -145,21 +179,24 @@ def watch_job_status(job_id, access_token, interval_seconds=5):
         if not current_status: 
             print("No job status returned yet")
             time.sleep(interval_seconds)
+            counter += 1
+            continue
         current_status = current_status.lower()
         if current_status in termination_flag: 
+            log_details = get_log_details(job_id=job_id, access_token=access_token)
             if current_status == 'failed': 
                 print('job failed...')
-                log_details = get_log_details(job_id=job_id, access_token=access_token)
                 print(f'csv log report: {log_details}')
-            if current_status == "success": 
+            elif current_status == "success": 
                 print("job success!")
-            if current_status == 'completed': 
+            elif current_status == 'partial success': 
+                print("job partial sucess!")
+            elif current_status == 'completed': 
                 print("job completed!")
-            
+            write_report(log_details)
             break 
         time.sleep(interval_seconds)
         counter += 1
-    # Write the final report to ../report/report.csv
 # =========================
 # Step 1: Generate S3 presigned upload URL
 # =========================
