@@ -1,5 +1,19 @@
 import requests
-BASE_URL = "http://localhost:8000"
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+
+
+def get_required_env(name):
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(f"Missing required environment variable: {name}")
+    return value
+
+
+BASE_URL = get_required_env("BASE_URL")
 LOGIN_URL = (
     f"{BASE_URL}/api/method/"
     "mindhive_erpnext_apis.mindhive_erpnext_apis.core.endpoints.v1.auth.login"
@@ -13,10 +27,10 @@ GET_WAREHOUSE_TREE_URL = (
 )
 
 
-SITE_HOST = "erpnext.mindhive-maia.localhost"
-USERNAME = "Administrator"
-PASSWORD = "123456"
-ACCESS_TOKEN = "3be8fbe54cbf8082be0a2e5a718192"
+SITE_HOST = get_required_env("SITE_HOST")
+USERNAME = get_required_env("USERNAME")
+PASSWORD = get_required_env("PASSWORD")
+ACCESS_TOKEN = get_required_env("ACCESS_TOKEN")
 REQUEST_HEADERS = {"Host": SITE_HOST}
 
 def get_warehouse(company): 

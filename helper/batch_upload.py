@@ -1,23 +1,33 @@
 from pathlib import Path
 import time
 import requests
+import os
+from dotenv import load_dotenv
 
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+
+
+def get_required_env(name):
+    value = os.getenv(name)
+    if not value:
+        raise RuntimeError(f"Missing required environment variable: {name}")
+    return value
 
 # =========================
 # Common settings
 # =========================
-BASE_URL = "http://localhost:8000"
-SITE_HOST = "erpnext.mindhive-maia.localhost"
-USERNAME = "Administrator"
-PASSWORD = "123456"
-ACCESS_TOKEN = "3be8fbe54cbf8082be0a2e5a718192"
+BASE_URL = get_required_env("BASE_URL")
+SITE_HOST = get_required_env("SITE_HOST")
+USERNAME = get_required_env("USERNAME")
+PASSWORD = get_required_env("PASSWORD")
+ACCESS_TOKEN = get_required_env("ACCESS_TOKEN")
 REQUEST_HEADERS = {"Host": SITE_HOST}
 
 
-CUSTOMER_CSV_FILE_PATH = Path().resolve() / "clients" / "scc_stock_cooperation" / "output" / "customer_output.csv"
-ITEM_CSV_FILE_PATH = Path().resolve() / "clients" / "scc_stock_cooperation" / "output" / "item_output.csv"
+CUSTOMER_CSV_FILE_PATH = Path().resolve() / "output" / "customer_output.csv"
+ITEM_CSV_FILE_PATH = Path().resolve() / "output" / "item_output.csv"
 
-COMPANY_NAME = "Devil May Cry"  # change this
+COMPANY_NAME = "Devil May Cry"  #TODO: change this
 
 
 GENERATE_PRESIGNED_URL_API = (
@@ -149,6 +159,7 @@ def watch_job_status(job_id, access_token, interval_seconds=5):
             break 
         time.sleep(interval_seconds)
         counter += 1
+    # Write the final report to ../report/report.csv
 # =========================
 # Step 1: Generate S3 presigned upload URL
 # =========================
@@ -238,15 +249,11 @@ def call_bulk_item_upload(file_path, s3_file_key, access_token):
 # =========================
 # Main flow
 # =========================
-def main():
+def main(usr_choice):
 
     access_token = login_if_needed()
 
-    choice = int(input("""
-    Please choose from below: 
-    1. customer
-    2. item
-    Enter your choice: """))
+    choice = usr_choice
 
     result = ""
     if choice == 1: 
@@ -298,4 +305,5 @@ def main():
     watch_job_status(job_id=job_id, access_token=access_token, interval_seconds=5)
 
 if __name__ == "__main__":
-    main()
+    choice = int(input("Enter your choice: \n 1. customer: \n 2. item"))
+    main(usr_choice=choice)
