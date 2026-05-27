@@ -33,6 +33,25 @@ PASSWORD = get_required_env("PASSWORD")
 ACCESS_TOKEN = get_required_env("ACCESS_TOKEN")
 REQUEST_HEADERS = {"Host": SITE_HOST}
 
+def get_all_companies(): 
+    """return all of the company"""
+    access_token = login_if_needed()
+    payload = {
+        "doctype": "Company",
+        "return_column": [
+            "company_name"
+        ],
+        "pagination_flag": False,
+        "frappe_metadata_flag": False,
+        "rag_enable_flag": False,
+        "rag_timeout": 15.0
+    }
+
+    headers = dict(REQUEST_HEADERS)
+    headers["Authorization"] = f"Bearer {access_token}"
+    response = requests.post(GET_DOCTYPE_URL, headers=headers, json=payload)
+    return response.json()
+
 def get_warehouse(company): 
     access_token = login_if_needed()
     payload = {
