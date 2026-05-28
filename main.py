@@ -67,7 +67,7 @@ def main():
     if ingestion_type == 1: 
         # customer data_preparetion
         file_name = choose_raw_file().strip()
-        execute_notebook("notebook/customer_data_preparation.ipynb", file_name=file_name)
+        execute_notebook("notebook/customer_data_preparation.ipynb", file_name=file_name,  company="Devil May Cry") # TODO: delete company, for testing purpose only
 
     elif ingestion_type == 2: 
         # item data preparation 

@@ -138,10 +138,15 @@ def request_json(method, url, payload=None, access_token=None):
     response.raise_for_status()
     return data
 
-def write_report(log_details): 
+def write_report(log_details, error_message=None): 
     """write the final report to report.csv"""
     report_file_path = Path().resolve() / 'report' / "report.csv"
     report_file_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if error_message: 
+        with open(report_file_path, "w", newline="", encoding="utf-8") as f: 
+            f.write(error_message)
+        return 
 
     if isinstance(log_details, str):
         log_details = log_details.strip()
@@ -152,7 +157,7 @@ def write_report(log_details):
                 f.write(response.content)
             print(f"Downloaded final report to {report_file_path}")
             return
-
+    
     if not log_details:
         rows = [{"message": "No log details returned from API"}]
     elif isinstance(log_details, list):
@@ -297,60 +302,63 @@ def call_bulk_item_upload(file_path, s3_file_key, access_token):
 # Main flow
 # =========================
 def main(usr_choice):
+    try: 
+        access_token = login_if_needed()
 
-    access_token = login_if_needed()
+        choice = usr_choice
 
-    choice = usr_choice
+        result = ""
+        if choice == 1: 
+            file_path = Path(CUSTOMER_CSV_FILE_PATH)
+            if not file_path.exists():
+                raise FileNotFoundError(f"CSV file not found: {file_path}")
+                print("Step 1: Generating presigned S3 upload URL...")
+            upload_url, s3_file_key = generate_presigned_upload_url(file_path, access_token)
 
-    result = ""
-    if choice == 1: 
-        file_path = Path(CUSTOMER_CSV_FILE_PATH)
-        if not file_path.exists():
-            raise FileNotFoundError(f"CSV file not found: {file_path}")
-            print("Step 1: Generating presigned S3 upload URL...")
-        upload_url, s3_file_key = generate_presigned_upload_url(file_path, access_token)
+            print("\nUpload URL:", upload_url)
+            print("S3 File Key:", s3_file_key)
 
-        print("\nUpload URL:", upload_url)
-        print("S3 File Key:", s3_file_key)
+            print(f"\nStep 2: Uploading {file_path.name} to S3...")
+            upload_file_to_s3(upload_url, file_path)
 
-        print(f"\nStep 2: Uploading {file_path.name} to S3...")
-        upload_file_to_s3(upload_url, file_path)
+            result = call_bulk_customer_upload(
+                file_path=file_path,
+                s3_file_key=s3_file_key,
+                company_name=COMPANY_NAME,
+                access_token=access_token,
+            )
+            print("Final result:", result)
 
-        result = call_bulk_customer_upload(
-            file_path=file_path,
-            s3_file_key=s3_file_key,
-            company_name=COMPANY_NAME,
-            access_token=access_token,
-        )
-        print("Final result:", result)
+        if choice == 2: 
+            file_path = Path(ITEM_CSV_FILE_PATH)
+            if not file_path.exists():
+                raise FileNotFoundError(f"CSV file not found: {file_path}")
+                print("Step 1: Generating presigned S3 upload URL...")
+            upload_url, s3_file_key = generate_presigned_upload_url(file_path, access_token)
 
-    if choice == 2: 
-        file_path = Path(ITEM_CSV_FILE_PATH)
-        if not file_path.exists():
-            raise FileNotFoundError(f"CSV file not found: {file_path}")
-            print("Step 1: Generating presigned S3 upload URL...")
-        upload_url, s3_file_key = generate_presigned_upload_url(file_path, access_token)
+            print("\nUpload URL:", upload_url)
+            print("S3 File Key:", s3_file_key)
 
-        print("\nUpload URL:", upload_url)
-        print("S3 File Key:", s3_file_key)
+            print(f"\nStep 2: Uploading {file_path.name} to S3...")
+            upload_file_to_s3(upload_url, file_path)
+            result = call_bulk_item_upload(
+                file_path=file_path,
+                s3_file_key=s3_file_key,
+                access_token=access_token
+            )
+            status = result.get("message").get("status")
+            log_details = result.get("message").get("data").get("log_details")
+            print(f'status: {status}')
+            print(f'log_details: {log_details}')
+        print("\nDone.")
 
-        print(f"\nStep 2: Uploading {file_path.name} to S3...")
-        upload_file_to_s3(upload_url, file_path)
-        result = call_bulk_item_upload(
-            file_path=file_path,
-            s3_file_key=s3_file_key,
-            access_token=access_token
-        )
-        status = result.get("message").get("status")
-        log_details = result.get("message").get("data").get("log_details")
-        print(f'status: {status}')
-        print(f'log_details: {log_details}')
-    print("\nDone.")
-
-    print("Waiting for the job status....")
-    job_id = result.get("message").get("data").get("job_id")
-    watch_job_status(job_id=job_id, access_token=access_token, interval_seconds=5)
-
+        print("Waiting for the job status....")
+        job_id = result.get("message").get("data").get("job_id")
+        watch_job_status(job_id=job_id, access_token=access_token, interval_seconds=5)
+    except Exception as e: 
+        error_message = f"""Error! Refer to the error message below: 
+        {e.with_traceback}"""
+        write_report(error_message=error_message)
 if __name__ == "__main__":
     choice = int(input("Enter your choice: \n 1. customer: \n 2. item"))
     main(usr_choice=choice)
