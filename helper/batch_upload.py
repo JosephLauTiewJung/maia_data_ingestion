@@ -138,12 +138,12 @@ def request_json(method, url, payload=None, access_token=None):
     response.raise_for_status()
     return data
 
-def write_report(log_details, error_message=None): 
+def write_report(log_details=None, error_message=None): 
     """write the final report to report.csv"""
     report_file_path = Path().resolve() / 'report' / "report.csv"
     report_file_path.parent.mkdir(parents=True, exist_ok=True)
 
-    if error_message: 
+    if error_message is not None: 
         with open(report_file_path, "w", newline="", encoding="utf-8") as f: 
             f.write(error_message)
         return 
@@ -357,7 +357,7 @@ def main(usr_choice):
         watch_job_status(job_id=job_id, access_token=access_token, interval_seconds=5)
     except Exception as e: 
         error_message = f"""Error! Refer to the error message below: 
-        {e.with_traceback}"""
+        {type(e).__name__}: {e}"""
         write_report(error_message=error_message)
 if __name__ == "__main__":
     choice = int(input("Enter your choice: \n 1. customer: \n 2. item"))
