@@ -4,12 +4,24 @@ import papermill as pm
 from helper.api import get_all_companies
 
 # helper functions
-def execute_notebook(notebook, file_name, company=""): 
+def cleanup_previous_run_files(): 
+    files_to_remove = [
+        Path().resolve() / "staging" / "review.csv",
+        Path().resolve() / "report" / "report.csv",
+    ]
+
+    for file_path in files_to_remove:
+        if file_path.exists():
+            file_path.unlink()
+            print(f"Removed previous run file: {file_path}")
+
+def execute_notebook(notebook, file_name, company="", ingestion_type=""): 
     file_path = str(Path().resolve() / "raw" / file_name)
     output_notebook = str(Path(notebook).with_name(f"{Path(notebook).stem}_executed.ipynb"))
     os.environ["FILE_NAME"] = file_name
     os.environ["FILE_PATH"] = file_path
     os.environ["COMPANY"] = company
+    os.environ["INGESTION_TYPE"] = ingestion_type
     pm.execute_notebook(notebook, output_notebook)
 
 def choose_raw_file(): 
@@ -47,8 +59,10 @@ def choose_ingestion_type():
 
     while True:
         choice = input("\nEnter your choice (1 or 2): ").strip()
-        if choice in {"1", "2"}:
-            return int(choice)
+        if choice == "1":
+            return "customer"
+        if choice == "2":
+            return "item"
         print("Invalid choice. Please enter 1 for Customer or 2 for Item.")
 
 def check_company_existence(company): 
@@ -60,21 +74,32 @@ def check_company_existence(company):
         raise "Company doesn't exist!"
 
 def main(): 
-    # ingestion_type
+    # initialize the environment 
+    cleanup_previous_run_files()
     ingestion_type = choose_ingestion_type()
 
     # run the data_preparation logic 
-    if ingestion_type == 1: 
+    if ingestion_type == "customer": 
         # customer data_preparetion
         file_name = choose_raw_file().strip()
-        execute_notebook("notebook/customer_data_preparation.ipynb", file_name=file_name,  company="Devil May Cry") # TODO: delete company, for testing purpose only
+        execute_notebook(
+            "notebook/customer_data_preparation.ipynb",
+            file_name=file_name,
+            company="Devil May Cry", # TODO: delete company, for testing purpose only
+            ingestion_type=ingestion_type,
+        )
 
-    elif ingestion_type == 2: 
+    elif ingestion_type == "item": 
         # item data preparation 
         file_name = choose_raw_file().strip()
         company = input("Enter the company name: ").strip()
         check_company_existence(company=company)
-        execute_notebook(notebook="notebook/item_data_preparation.ipynb", file_name=file_name, company=company)
+        execute_notebook(
+            notebook="notebook/item_data_preparation.ipynb",
+            file_name=file_name,
+            company=company,
+            ingestion_type=ingestion_type,
+        )
 
     display_final_message()
 
