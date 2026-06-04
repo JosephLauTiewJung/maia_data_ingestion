@@ -22,7 +22,7 @@ def execute_notebook(notebook, file_name, company="", ingestion_type=""):
     os.environ["FILE_PATH"] = file_path
     os.environ["COMPANY"] = company
     os.environ["INGESTION_TYPE"] = ingestion_type
-    pm.execute_notebook(notebook, output_notebook)
+    pm.execute_notebook(notebook, output_notebook, log_output=True)
 
 def choose_raw_file(): 
     raw_dir = Path().resolve() / "raw"

@@ -74,6 +74,7 @@ def login_if_needed():
     print("Login status:", response.status_code)
     if response.status_code != 200:
         print("login fail!")
+        print(f"Response body: {response.text}")
     else: 
         print("login successfully")
     response.raise_for_status()

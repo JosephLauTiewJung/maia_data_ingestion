@@ -1,21 +1,2 @@
-timestamp,erpnext_id,status,message,document
-2026-05-29T03:29:04.423925+00:00,CE GM 2404EX,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.423988+00:00,CE GM 2686-10-000,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.423994+00:00,CE GM 2705EX,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.423998+00:00,CE GM 5021EX,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424001+00:00,CE GM 5025ETX,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424006+00:00,CE GM 5044EX,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424009+00:00,CE GM 8023SLX,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424013+00:00,CE GRC CTS-150,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424018+00:00,CE GRC HD-05S,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424021+00:00,CE GRC WB-04A,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424025+00:00,CE GS XY-ZT966DS,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424029+00:00,CE GSE ST18ERLW-F,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424033+00:00,CE GSE SW52REL-TF,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424036+00:00,CE HA GRFSC-24,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424040+00:00,CE HCE BW-15,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424043+00:00,CE HCE BW-25,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424047+00:00,CE HCE BW-50,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424051+00:00,CE HCT YSX-45,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424054+00:00,CE HD RG-50,failed,item_name is required for item creation,Item
-2026-05-29T03:29:04.424058+00:00,CE HN C1.06,failed,item_name is required for item creation,Item
+Error! Refer to the error message below: 
+        HTTPError: 500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:8000/api/method/mindhive_erpnext_apis.mindhive_erpnext_apis.endpoints.v1.sales_agent_workspace.customer.get_bulk_customer_job_status

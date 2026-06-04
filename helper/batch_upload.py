@@ -191,6 +191,7 @@ def watch_job_status(job_id, access_token, interval_seconds=5):
     while True: 
         print(f"watching job status-{counter}")
         current_status = get_job_status(job_id=job_id, access_token=access_token)
+        print(f"current_status: {current_status}")
         if not current_status: 
             print("No job status returned yet")
             time.sleep(interval_seconds)
