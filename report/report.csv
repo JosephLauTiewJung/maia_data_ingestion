@@ -1,2 +1,8 @@
 timestamp,erpnext_id,status,message,document
-2026-06-04T08:28:22.581694+00:00,RICA FOOD INDUSTRIES SDN BHD,success,row 0 successfully added,Customer
+2026-06-04T09:06:54.380291+00:00,RICA FOOD INDUSTRIES SDN BHD,failed,"row 0 failed to add: 2 validation errors for CreateNewCustomerSchema
+contacts.0.full_name
+  Field required [type=missing, input_value={'mobile_no': '04-4848888...'is_primary_contact': 1}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/missing
+contacts.0.mobile_no
+  Value error, Could not parse phone number: (0) Missing or invalid default region. [type=value_error, input_value='04-4848888', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error",Customer

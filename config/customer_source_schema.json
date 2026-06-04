@@ -1,10 +1,10 @@
 {
   "additionalProperties": false,
   "properties": {
-    "customer_id": {
+    "customer_code": {
       "description": "Source customer code. Map from `ID`, for example C8071. Generate internal_id separately as company_code + ':' + customer_id.",
       "source_aliases": ["ID", "Customer ID", "Customer Code"],
-      "title": "Customer ID",
+      "title": "Customer Code",
       "type": "string",
       "minLength": 1
     },
@@ -112,18 +112,18 @@
       "type": "string",
       "minLength": 1
     },
-    "email": {
+    "email_id": {
       "description": "Primary e-invoice or customer email. Map from `(EInv)Email`.",
       "source_aliases": ["(EInv)Email", "Email"],
-      "title": "Email",
+      "title": "Email Id",
       "type": "string",
       "format": "email",
       "minLength": 1
     },
-    "contact_phone": {
+    "mobile_no": {
       "description": "Additional customer contact phone. Map from source `Phone`.",
       "source_aliases": ["Phone", "Contact Phone"],
-      "title": "Contact Phone",
+      "title": "Mobile No",
       "type": ["string", "null"]
     },
     "billing_address": {
@@ -157,16 +157,16 @@
       "type": "string",
       "minLength": 1
     },
-    "sales_rep": {
+    "account_manager": {
       "description": "Sales representative code or name. Map from `Sales Rep`.",
       "source_aliases": ["Sales Rep", "Account Manager"],
-      "title": "Sales Rep",
+      "title": "Account Manager",
       "type": ["string", "null"]
     },
-    "credit_term": {
+    "payment_term": {
       "description": "Default payment or credit term. Map from `Terms`.",
       "source_aliases": ["Terms", "Credit Term", "Payment Term"],
-      "title": "Credit Term",
+      "title": "Payment Term",
       "type": ["string", "null"]
     },
     "balance": {
@@ -179,6 +179,12 @@
       "description": "Customer credit limit. Map from `Credit Limit`; remove commas before numeric conversion if required.",
       "source_aliases": ["Credit Limit"],
       "title": "Credit Limit",
+      "type": ["string", "number", "null"]
+    },
+    "default_currency": {
+      "description": "Customer default currency",
+      "source_aliases": ["currency", "currency_code", "default_currency"],
+      "title": "Default Currency",
       "type": ["string", "number", "null"]
     },
     "customer_group": {
@@ -202,7 +208,7 @@
     }
   },
   "required": [
-    "customer_id",
+    "customer_code",
     "customer_name",
     "registered_name",
     "tin_no",
@@ -213,7 +219,7 @@
     "state_code",
     "country_code",
     "postal_zone",
-    "email",
+    "email_id",
     "phone",
     "price_level",
     "customer_group"
