@@ -1,2 +1,2 @@
-Error! Refer to the error message below: 
-        HTTPError: 500 Server Error: INTERNAL SERVER ERROR for url: http://localhost:8000/api/method/mindhive_erpnext_apis.mindhive_erpnext_apis.endpoints.v1.sales_agent_workspace.customer.get_bulk_customer_job_status
+timestamp,erpnext_id,status,message,document
+2026-06-04T08:28:22.581694+00:00,RICA FOOD INDUSTRIES SDN BHD,success,row 0 successfully added,Customer
