@@ -120,7 +120,7 @@
       "format": "email",
       "minLength": 1
     },
-    "mobile_no": {
+    "contact_phone": {
       "description": "Additional customer contact phone. Map from source `Phone`.",
       "source_aliases": ["Phone", "Contact Phone"],
       "title": "Mobile No",
@@ -163,7 +163,7 @@
       "title": "Account Manager",
       "type": ["string", "null"]
     },
-    "payment_term": {
+    "payment_terms": {
       "description": "Default payment or credit term. Map from `Terms`.",
       "source_aliases": ["Terms", "Credit Term", "Payment Term"],
       "title": "Payment Term",
