@@ -15,6 +15,10 @@ def get_required_env(name):
         raise RuntimeError(f"Missing required environment variable: {name}")
     return value
 
+
+def get_company_name():
+    return get_required_env("COMPANY")
+
 # =========================
 # Common settings
 # =========================
@@ -28,9 +32,6 @@ REQUEST_HEADERS = {"Host": SITE_HOST}
 
 CUSTOMER_CSV_FILE_PATH = Path().resolve() / "output" / "customer_output.csv"
 ITEM_CSV_FILE_PATH = Path().resolve() / "output" / "item_output.csv"
-
-COMPANY_NAME = os.environ['COMPANY']
-
 
 GENERATE_PRESIGNED_URL_API = (
     f"{BASE_URL}/api/method/"
@@ -294,7 +295,7 @@ def call_bulk_item_upload(file_path, s3_file_key, access_token):
             "file_name": file_path.name,
             "index": None
         },
-        "company": COMPANY_NAME
+        "company": get_company_name()
     }
 
     data = request_json("POST", ITEM_BULK_UPLOAD_API, payload, access_token)
@@ -325,7 +326,7 @@ def main(usr_choice):
             result = call_bulk_customer_upload(
                 file_path=file_path,
                 s3_file_key=s3_file_key,
-                company_name=COMPANY_NAME,
+                company_name=get_company_name(),
                 access_token=access_token,
             )
             print("Final result:", result)

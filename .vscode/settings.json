@@ -1,0 +1,10 @@
+{
+  "python.analysis.exclude": [
+    "**/.venv",
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.git",
+    "**/build",
+    "**/dist"
+  ]
+}

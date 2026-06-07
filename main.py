@@ -2,6 +2,7 @@ import os
 from pathlib import Path 
 import papermill as pm
 from helper.api import get_all_companies
+from helper import batch_upload
 
 # helper functions
 def cleanup_previous_run_files(): 
@@ -45,10 +46,12 @@ def choose_raw_file():
         except ValueError: 
             print('Please enter number only')
 
-def display_final_message(): 
+def display_final_message():
     print("Done!!")
     print("Report saved to report/report.csv")
     print("Please review facet mapping at /staging/mapped_item_facets.csv")
+
+def display_done_mapping_message():
     print("Please review erros at staging/review.csv")
     print("Modified dataset is saved to /output")
 
@@ -56,14 +59,13 @@ def choose_ingestion_type():
     print("\nSelect ingestion type:")
     print("  1. Customer")
     print("  2. Item")
-
     while True:
-        choice = input("\nEnter your choice (1 or 2): ").strip()
+        choice = input("\nEnter your choice (e.g. 1): ").strip()
         if choice == "1":
             return "customer"
         if choice == "2":
             return "item"
-        print("Invalid choice. Please enter 1 for Customer or 2 for Item.")
+        print("Invalid choice. Please enter an integer")
 
 def check_company_existence(company): 
     # get all company 
@@ -73,7 +75,22 @@ def check_company_existence(company):
     if company not in all_companies: 
         raise "Company doesn't exist!"
 
-def main(): 
+def upload_csv(usr_choice):
+    batch_upload.main(usr_choice=usr_choice)
+
+def display_upload_csv_message(usr_choice):
+    while True:
+        try:
+            can_upload_csv = input("Upload csv? y/q (y-yes, q-quit): ")
+            if can_upload_csv == "y":
+                upload_csv(usr_choice=usr_choice)
+            else:
+                print("quit...")
+                return
+        except ValueError:
+            print("Please enter y or n")
+
+def main():
     # initialize the environment 
     cleanup_previous_run_files()
     ingestion_type = choose_ingestion_type()
@@ -88,7 +105,8 @@ def main():
             company="Devil May Cry", # TODO: delete company, for testing purpose only
             ingestion_type=ingestion_type,
         )
-
+        display_done_mapping_message()
+        display_upload_csv_message(usr_choice=1)
     elif ingestion_type == "item": 
         # item data preparation 
         file_name = choose_raw_file().strip()
@@ -100,7 +118,8 @@ def main():
             company=company,
             ingestion_type=ingestion_type,
         )
-
+        display_done_mapping_message()
+        display_upload_csv_message(usr_choice=2)
     display_final_message()
 
 if __name__ == "__main__":
