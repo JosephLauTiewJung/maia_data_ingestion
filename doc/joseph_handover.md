@@ -177,7 +177,7 @@ Typical fields include:
 
 Watch for:
 
-- Missing required address fields.
+- Missing required address fields.o
 - Invalid email formats.
 - Bad phone number formats.
 - Wrong or unmapped customer groups.
@@ -238,6 +238,139 @@ Important review fields:
 - `hallucinated_fields_json`
 
 Rows with low confidence or `needs_review=True` should be manually checked before upload.
+
+## Backend/API Dependency Notes
+
+This repo depends on the MAIA/ERPNext backend for lookup data and bulk uploads. If the backend is unavailable or the `.env` values are wrong, parts of the pipeline may fail even when the source file is valid.
+
+Main backend-dependent behavior:
+
+- Login and token retrieval.
+- Company validation before item ingestion.
+- Warehouse lookup for item ingestion.
+- Doctype lookups such as UOM, customer groups, or other reference data.
+- Presigned S3 upload URL generation.
+- Bulk customer upload.
+- Bulk item upload.
+- Upload job status polling.
+- Final upload report retrieval.
+
+When debugging backend/API issues:
+
+1. Confirm `.env` values are correct.
+2. Confirm the backend is running and reachable.
+3. Confirm the `SITE_HOST` matches the backend site.
+4. Check whether login succeeds.
+5. Check whether the company, warehouse, UOM, or doctype record exists in the backend.
+6. Check `report/report.csv` after upload attempts.
+7. Read the terminal output for HTTP status codes and response bodies.
+
+Do not hardcode credentials or tokens in source files. Use `.env` instead.
+
+## How To Update Facet Definition
+
+Facet definitions live in:
+
+```text
+config/facet_definition.yaml
+```
+
+This file controls the item group hierarchy and which facet attributes are allowed for each item group.
+
+Important reminder: the owners for this definition are Fariha and Wansin. Before changing `config/facet_definition.yaml`, follow up with Fariha and Wansin to confirm the business meaning, naming, hierarchy, and allowed facet values.
+
+Typical fields in the YAML:
+
+- `item_group`
+  - The display name of the item group.
+- `level`
+  - The hierarchy depth. Higher numbers are more specific groups.
+- `section`
+  - UI or business grouping for related facets.
+- `attributes`
+  - Facet fields allowed for that item group.
+- `item_facet`
+  - Human-readable facet label.
+- `facet_description`
+  - Description used to guide mapping.
+- `data_type`
+  - Expected value type, such as `Text`, `Boolean`, `Enum`, or `URL`.
+- `values`
+  - Allowed values for enum fields.
+- `default_value`
+  - Optional fallback value.
+- `doctypes`
+  - Backend document types where the facet may apply.
+
+Safe update process:
+
+1. Confirm the requested change with Fariha and Wansin.
+2. Make a small, focused YAML change.
+3. Preserve indentation carefully. YAML is indentation-sensitive.
+4. Keep `item_group` names consistent with expected backend item groups.
+5. If adding an enum facet, define the allowed `values`.
+6. If changing an existing facet key, check whether outputs or notebooks depend on the old key.
+7. Run item ingestion on a small test file.
+8. Review `staging/mapped_item_facets.csv` and `staging/human_review_log.csv`.
+9. Check rows marked `needs_review=True`.
+
+Be careful with broad item groups. If the hierarchy is too vague, the LLM may classify items inconsistently. If the hierarchy is too narrow, many rows may fall into human review.
+
+## How To Add Or Update A Schema Field
+
+Schema files define the target fields and source column aliases used during data preparation.
+
+Customer schema:
+
+```text
+config/customer_source_schema.json
+```
+
+Item schema:
+
+```text
+config/item_source_schema.json
+```
+
+Common reasons to update a schema:
+
+- A new source column needs to be mapped.
+- A target output field needs to be added.
+- A source vendor uses a different column name.
+- A field needs a default value.
+- A field should become required or optional.
+- Validation rules need to change.
+
+Safe update process:
+
+1. Identify whether the change is for customer data or item data.
+2. Open the matching schema file in `config/`.
+3. Add or update the field under `properties`.
+4. Add useful `source_aliases` for possible source column names.
+5. Add or update `description`, `title`, `type`, `default`, or `enum` as needed.
+6. If the field is required, add it to the schema's `required` list.
+7. Check the matching notebook for logic that may need to reference the field:
+   - `notebook/customer_data_preparation.ipynb`
+   - `notebook/item_data_preparation.ipynb`
+8. Run the pipeline with a small test file.
+9. Review the generated CSV in `output/`.
+10. Check review logs in `staging/`.
+
+When adding a schema field, do not assume the schema change alone is enough. Some fields may also need notebook logic for cleaning, validation, formatting, defaults, backend lookup, or output column ordering.
+
+Example schema field shape:
+
+```json
+{
+  "new_field_name": {
+    "description": "Short explanation of what this field means.",
+    "source_aliases": ["Source Column Name", "Alternative Source Name"],
+    "title": "New Field Name",
+    "type": ["string", "null"],
+    "default": null
+  }
+}
+```
 
 ## Upload Flow
 
