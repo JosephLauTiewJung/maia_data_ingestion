@@ -59,12 +59,15 @@ def choose_ingestion_type():
     print("\nSelect ingestion type:")
     print("  1. Customer")
     print("  2. Item")
+    print("  3. Quit")
     while True:
         choice = input("\nEnter your choice (e.g. 1): ").strip()
         if choice == "1":
             return "customer"
         if choice == "2":
             return "item"
+        if choice == "3": 
+            return "quit"
         print("Invalid choice. Please enter an integer")
 
 def check_company_existence(company): 
@@ -73,7 +76,7 @@ def check_company_existence(company):
     all_companies = [i.get("company_name") for i in data]
     # raise if company doesn't exist
     if company not in all_companies: 
-        raise "Company doesn't exist!"
+        raise Exception("Company does not exist!!")
 
 def upload_csv(usr_choice):
     batch_upload.main(usr_choice=usr_choice)
@@ -81,11 +84,10 @@ def upload_csv(usr_choice):
 def display_upload_csv_message(usr_choice):
     while True:
         try:
-            can_upload_csv = input("Upload csv? y/q (y-yes, q-quit): ")
+            can_upload_csv = input("Upload csv? y/n: ")
             if can_upload_csv == "y":
                 upload_csv(usr_choice=usr_choice)
             else:
-                print("quit...")
                 return
         except ValueError:
             print("Please enter y or n")
@@ -93,34 +95,36 @@ def display_upload_csv_message(usr_choice):
 def main():
     # initialize the environment 
     cleanup_previous_run_files()
-    ingestion_type = choose_ingestion_type()
-
-    # run the data_preparation logic 
-    if ingestion_type == "customer": 
-        # customer data_preparetion
-        file_name = choose_raw_file().strip()
-        execute_notebook(
-            "notebook/customer_data_preparation.ipynb",
-            file_name=file_name,
-            company="Devil May Cry", # TODO: delete company, for testing purpose only
-            ingestion_type=ingestion_type,
-        )
-        display_done_mapping_message()
-        display_upload_csv_message(usr_choice=1)
-    elif ingestion_type == "item": 
-        # item data preparation 
-        file_name = choose_raw_file().strip()
-        company = input("Enter the company name: ").strip()
-        check_company_existence(company=company)
-        execute_notebook(
-            notebook="notebook/item_data_preparation.ipynb",
-            file_name=file_name,
-            company=company,
-            ingestion_type=ingestion_type,
-        )
-        display_done_mapping_message()
-        display_upload_csv_message(usr_choice=2)
-    display_final_message()
+    while True: 
+        ingestion_type = choose_ingestion_type()
+        if ingestion_type.lower() == 'quit': 
+            display_final_message()
+            break
+        # run the data_preparation logic 
+        if ingestion_type == "customer": 
+            # customer data_preparetion
+            file_name = choose_raw_file().strip()
+            execute_notebook(
+                "notebook/customer_data_preparation.ipynb",
+                file_name=file_name,
+                company="Devil May Cry", # TODO: delete company, for testing purpose only
+                ingestion_type=ingestion_type,
+            )
+            display_done_mapping_message()
+            display_upload_csv_message(usr_choice=1)
+        elif ingestion_type == "item": 
+            # item data preparation 
+            file_name = choose_raw_file().strip()
+            company = input("Enter the company name: ").strip()
+            check_company_existence(company=company)
+            execute_notebook(
+                notebook="notebook/item_data_preparation.ipynb",
+                file_name=file_name,
+                company=company,
+                ingestion_type=ingestion_type,
+            )
+            display_done_mapping_message()
+            display_upload_csv_message(usr_choice=2)
 
 if __name__ == "__main__":
     main()

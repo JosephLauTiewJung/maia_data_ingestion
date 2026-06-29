@@ -1,2 +1,2 @@
 timestamp,erpnext_id,status,message,document
-2026-06-05T09:38:15.028196+00:00,test2,failed,row 0 failed to add: You can disable this Address instead of deleting it.,Customer
+2026-06-11T04:54:04.542305+00:00,test3,failed,row 0 failed to add: object is not bound,Customer

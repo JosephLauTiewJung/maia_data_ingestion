@@ -1,5 +1,5 @@
 <DataSourcesHistory>
-  <DataSourceFromHistory isRemovedFromProject="true">
+  <DataSourceFromHistory isRemovedFromProject="false">
     <data-source source="LOCAL" name="maria-dev" uuid="4d01d3c0-9225-46ce-a153-6b8cbea38a1a">
       <database-info product="MariaDB" version="10.11.15-MariaDB-log" jdbc-version="4.2" driver-name="MariaDB Connector/J" driver-version="3.5.7" dbms="MARIADB" exact-version="10.11.15" exact-driver-version="3.5">
         <extra-name-characters>#@</extra-name-characters>
